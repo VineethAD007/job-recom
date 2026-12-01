@@ -19,7 +19,9 @@ let allCities = [];
 let interactions = {};
 let applications = [];
 let latestRecommendations = [];
+let recommendationsLoading = false;
 let activeSearch = "";
+let pendingSearch = "";
 let activeModeFilter = "Any";
 let activeView = "dashboard";
 let creatingAccount = false;
@@ -123,6 +125,7 @@ function navigate(view, jobId = null) {
 }
 
 function showLanding() {
+  pendingSearch = "";
   $("appContent").hidden = true;
   $("authPage").hidden = true;
   $("landingPage").hidden = false;
@@ -300,6 +303,7 @@ function filteredRecommendations() {
 
 function renderResults(data) {
   const gapBox = $("gapBox");
+  $("results").setAttribute("aria-busy", "false");
   if (data.skill_gaps && data.skill_gaps.length) {
     gapBox.hidden = false;
     gapBox.innerHTML = `
@@ -327,6 +331,24 @@ function renderResults(data) {
   $("loadMore").hidden = true;
 }
 
+function renderRecommendationSkeletons() {
+  $("results").setAttribute("aria-busy", "true");
+  $("results").innerHTML = Array.from({ length: 4 }, () => `
+    <article class="job-card skeleton-card" aria-hidden="true">
+      <div class="job-card-head">
+        <div class="company-lockup">
+          <span class="skeleton-block skeleton-logo"></span>
+          <div class="skeleton-title-lines"><span class="skeleton-line"></span><span class="skeleton-line short"></span></div>
+        </div>
+        <span class="skeleton-block skeleton-save"></span>
+      </div>
+      <div class="skeleton-meta"><span class="skeleton-block"></span><span class="skeleton-block"></span></div>
+      <div class="skeleton-skills"><span class="skeleton-block"></span><span class="skeleton-block"></span><span class="skeleton-block"></span></div>
+      <div class="job-card-bottom"><span class="skeleton-block skeleton-salary"></span><span class="skeleton-block skeleton-score"></span></div>
+      <div class="skeleton-actions"><span class="skeleton-block"></span><span class="skeleton-block"></span></div>
+    </article>`).join("");
+}
+
 function recommendationPayload(mode = activeModeFilter) {
   return {
     skills: state.skills,
@@ -341,6 +363,11 @@ function recommendationPayload(mode = activeModeFilter) {
 
 async function fetchResults() {
   const requestId = ++recommendationRequest;
+  recommendationsLoading = true;
+  if (!latestRecommendations.length) {
+    if (activeView === "recommendations") renderRecommendationSkeletons();
+    else if (activeView === "dashboard") renderDashboard();
+  }
   try {
     const response = await apiFetch("/api/recommend", {
       method: "POST",
@@ -353,12 +380,16 @@ async function fetchResults() {
     });
     const data = await readJson(response);
     if (requestId !== recommendationRequest) return;
+    recommendationsLoading = false;
     latestRecommendations = data.results;
     renderResults(data);
     renderDashboard();
   } catch (error) {
     if (requestId === recommendationRequest) {
+      recommendationsLoading = false;
+      $("results").setAttribute("aria-busy", "false");
       $("results").innerHTML = `<div class="empty-state"><strong>Could not load recommendations</strong>${esc(error.message)}</div>`;
+      if (activeView === "dashboard") renderDashboard();
     }
   }
 }
@@ -419,7 +450,13 @@ function renderDashboard() {
           <div class="recent-score"><strong>${job.score}%</strong><span>match</span></div>
           <button type="button" data-view-job="${job.id}" aria-label="View ${esc(job.title)}">View</button>
         </article>`)
-      : `<div class="empty-state"><strong>No recommendations yet</strong>Complete your profile to generate matches.</div>`;
+      : recommendationsLoading
+        ? `<div class="recent-loading" role="status" aria-label="Loading recommendations">
+            <div class="recent-loading-row"><span class="skeleton-block skeleton-logo"></span><span class="skeleton-line"></span></div>
+            <div class="recent-loading-row"><span class="skeleton-block skeleton-logo"></span><span class="skeleton-line"></span></div>
+            <div class="recent-loading-row"><span class="skeleton-block skeleton-logo"></span><span class="skeleton-line"></span></div>
+          </div>`
+        : `<div class="empty-state"><strong>No recommendations yet</strong>Complete your profile to generate matches.</div>`;
 }
 
 function renderProfile() {
@@ -959,6 +996,21 @@ async function initializeApp(email) {
   updateSavedCounts();
   await fetchResults();
 
+  if (pendingSearch) {
+    activeSearch = pendingSearch;
+    $("globalSearch").value = pendingSearch;
+    pendingSearch = "";
+    if (latestRecommendations.length) {
+      renderResults({
+        skill_gaps: [],
+        total_jobs: latestRecommendations.length,
+        total_matches: latestRecommendations.length,
+      });
+    }
+    navigate("recommendations");
+    return;
+  }
+
   const hash = window.location.hash.replace("#", "");
   if (hash.startsWith("details/")) {
     navigate("details", Number(hash.split("/")[1]));
@@ -986,6 +1038,15 @@ async function checkSession() {
 }
 
 document.addEventListener("click", (event) => {
+  const themeButton = event.target.closest("[data-theme-toggle]");
+  if (themeButton) {
+    try {
+      window.PathfinderTheme.toggle();
+    } catch (error) {
+      showToast(`Theme changed, but your preference could not be saved: ${error.message}`);
+    }
+  }
+
   const viewButton = event.target.closest("[data-view]");
   if (viewButton) navigate(viewButton.dataset.view);
 
@@ -1105,6 +1166,16 @@ $("reset").addEventListener("click", () =>
   updateProfile(() => { state = structuredClone(DEFAULT_PROFILE); })
 );
 $("saveProfileButton").addEventListener("click", saveProfileNow);
+$("landingSearchForm").addEventListener("submit", (event) => {
+  event.preventDefault();
+  const query = $("landingSearch").value.trim();
+  if (!query) {
+    $("landingSearch").focus();
+    return;
+  }
+  pendingSearch = query;
+  showAuth(false);
+});
 $("globalSearch").addEventListener("input", (event) => {
   activeSearch = event.target.value.trim();
   if (activeView !== "recommendations") navigate("recommendations");

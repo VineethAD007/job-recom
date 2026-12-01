@@ -3,8 +3,9 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#090d1f">
-  <title>Pathfinder Jobs - AI job recommendations</title>
+  <meta name="theme-color" content="#f7f8fc">
+  <title>Pathfinder Jobs - personalized job recommendations</title>
+  <script src="theme-init.js"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap">
@@ -21,6 +22,10 @@
         <span>Pathfinder<span class="brand-accent">Jobs</span></span>
       </button>
       <nav class="landing-actions" aria-label="Landing navigation">
+        <button type="button" class="theme-toggle" data-theme-toggle aria-label="Switch to dark mode" title="Switch to dark mode">
+          <svg data-theme-icon="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"></path></svg>
+          <svg data-theme-icon="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.2 15.4A8.5 8.5 0 0 1 8.6 3.8 8.5 8.5 0 1 0 20.2 15.4Z"></path></svg>
+        </button>
         <button class="text-button" type="button" data-auth-mode="login">Login</button>
         <button class="primary-button small" type="button" data-auth-mode="register">Get started <span aria-hidden="true">→</span></button>
       </nav>
@@ -28,48 +33,53 @@
 
     <section class="hero-section">
       <div class="hero-copy">
-        <span class="eyebrow"><span class="eyebrow-dot"></span> AI-powered career matching</span>
+        <span class="eyebrow"><span class="eyebrow-dot"></span> Skills-first career matching</span>
         <h1>Find the role that <span>fits your future.</span></h1>
-        <p>Pathfinder ranks real profile openings by your skills, experience, location and salary goals - with transparent match analysis.</p>
+        <p>Find openings matched to your skills, experience, location and salary goals, with clear insights into every recommendation.</p>
+        <form class="landing-search-form" id="landingSearchForm" role="search">
+          <span aria-hidden="true">⌕</span>
+          <input id="landingSearch" type="search" maxlength="80" placeholder="Job title, company or skill" aria-label="Search by job title, company or skill" autocomplete="off" required>
+          <button type="submit" class="primary-button small">Search roles <span aria-hidden="true">→</span></button>
+        </form>
         <div class="hero-actions">
           <button class="primary-button" type="button" data-auth-mode="register">Discover my matches <span aria-hidden="true">→</span></button>
           <button class="secondary-button" type="button" data-auth-mode="login">Sign in</button>
         </div>
         <div class="hero-proof">
-          <div class="proof-avatars" aria-hidden="true"><span>ML</span><span>DA</span><span>FE</span></div>
+          <div class="proof-mark" aria-hidden="true">✓</div>
           <p><strong id="openingCount">Checking current openings</strong><br>Available in the current dataset</p>
         </div>
       </div>
 
-      <div class="hero-visual" aria-label="AI job match preview">
+      <div class="hero-visual" aria-label="Personalized matching preview">
         <div class="orbit orbit-one"></div>
         <div class="orbit orbit-two"></div>
         <div class="preview-card preview-main">
           <div class="preview-card-head">
-            <div class="company-logo">NF</div>
-            <span class="preview-status">Sample listing</span>
+            <div class="company-logo" aria-hidden="true">P</div>
+            <span class="preview-status">A clearer path forward</span>
           </div>
-          <h2>Machine Learning Engineer</h2>
-          <p>Nimbus Analytics · Bengaluru · Hybrid</p>
-          <div class="preview-salary">₹12–22 LPA</div>
+          <h2>Your next move, mapped.</h2>
+          <p>Bring your skills, experience and goals into focus.</p>
+          <div class="preview-salary">Personalized insights, built around you</div>
           <div class="match-preview">
-            <div class="match-ring"><span>AI</span><small>match</small></div>
-            <div><strong>Match insights</strong><span>Skills · Experience · Location</span></div>
+            <div class="match-ring"><span>✓</span><small>clarity</small></div>
+            <div><strong>Understand your fit</strong><span>Skills · Experience · Preferences</span></div>
           </div>
         </div>
         <div class="preview-card preview-float preview-skill">
           <span class="float-icon">✓</span>
-          <div><strong>Skills matched</strong><small>Python · ML · SQL</small></div>
+          <div><strong>See your strengths</strong><small>Know what you bring</small></div>
         </div>
         <div class="preview-card preview-float preview-gap">
           <span class="float-icon amber">◎</span>
-          <div><strong>Growth areas</strong><small>Skills to learn next</small></div>
+          <div><strong>Plan your next step</strong><small>Build skills with purpose</small></div>
         </div>
       </div>
     </section>
 
     <section class="feature-strip" aria-label="Platform features">
-      <article><span class="feature-icon">✦</span><div><strong>AI-powered matching</strong><p>Weighted skill and profile scoring</p></div></article>
+      <article><span class="feature-icon">✦</span><div><strong>Skills-first matching</strong><p>Weighted skill and profile scoring</p></div></article>
       <article><span class="feature-icon blue">◎</span><div><strong>Transparent results</strong><p>See every factor behind a match</p></div></article>
       <article><span class="feature-icon cyan">⌁</span><div><strong>Skill gap insights</strong><p>Discover the fastest next steps</p></div></article>
     </section>
@@ -83,6 +93,43 @@
         <article><span>03</span><h3>Take the next step</h3><p>Save promising roles and identify the skills that could improve future matches.</p></article>
       </div>
     </section>
+
+    <section class="landing-benefits" aria-labelledby="benefitsTitle">
+      <div class="benefits-heading">
+        <span class="section-label">More than a job list</span>
+        <h2 id="benefitsTitle">A thoughtful search, from first match to next move.</h2>
+      </div>
+      <div class="benefit-grid">
+        <article class="benefit-card">
+          <span class="benefit-icon" aria-hidden="true">↗</span>
+          <h3>Make progress visible</h3>
+          <p>Save promising roles, keep application notes together and see your search move forward.</p>
+        </article>
+        <article class="benefit-card">
+          <span class="benefit-icon blue" aria-hidden="true">✦</span>
+          <h3>Turn gaps into a plan</h3>
+          <p>Explore a learning roadmap shaped by the skills in the roles you want to pursue.</p>
+        </article>
+        <article class="benefit-card">
+          <span class="benefit-icon cyan" aria-hidden="true">◎</span>
+          <h3>Understand every match</h3>
+          <p>See how your profile aligns and which requirements could strengthen your next application.</p>
+        </article>
+      </div>
+    </section>
+
+    <footer class="landing-footer">
+      <button class="brand brand-button" type="button" data-route="landing" aria-label="Pathfinder Jobs home">
+        <span class="brand-mark" aria-hidden="true"><span>P</span></span>
+        <span>Pathfinder<span class="brand-accent">Jobs</span></span>
+      </button>
+      <nav aria-label="Footer navigation">
+        <a href="#how">How it works</a>
+        <button type="button" data-auth-mode="login">Sign in</button>
+        <button type="button" data-auth-mode="register">Create account</button>
+      </nav>
+      <span class="footer-note">A clearer path to work that fits.</span>
+    </footer>
   </main>
 
   <main class="auth-page" id="authPage" hidden>
@@ -98,6 +145,10 @@
         </div>
       </section>
       <section class="auth-form-panel">
+        <button type="button" class="theme-toggle auth-theme-toggle" data-theme-toggle aria-label="Switch to dark mode" title="Switch to dark mode">
+          <svg data-theme-icon="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"></path></svg>
+          <svg data-theme-icon="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.2 15.4A8.5 8.5 0 0 1 8.6 3.8 8.5 8.5 0 1 0 20.2 15.4Z"></path></svg>
+        </button>
         <button class="auth-close" type="button" data-route="landing" aria-label="Close authentication">×</button>
         <div class="auth-card">
           <span class="auth-kicker" id="authKicker">Welcome back</span>
@@ -147,6 +198,10 @@
       <header class="topbar">
         <button type="button" class="mobile-menu" id="mobileMenu" aria-label="Open navigation" aria-expanded="false">☰</button>
         <div class="topbar-search" role="search"><span aria-hidden="true">⌕</span><input id="globalSearch" type="search" placeholder="Search jobs or skills" autocomplete="off"></div>
+        <button type="button" class="theme-toggle" data-theme-toggle aria-label="Switch to dark mode" title="Switch to dark mode">
+          <svg data-theme-icon="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"></path></svg>
+          <svg data-theme-icon="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.2 15.4A8.5 8.5 0 0 1 8.6 3.8 8.5 8.5 0 1 0 20.2 15.4Z"></path></svg>
+        </button>
         <button type="button" class="icon-button" id="topProfileButton" aria-label="Open profile">◎</button>
       </header>
 
@@ -185,7 +240,7 @@
 
         <section class="recommendations-view view" id="recommendationsView" data-view-name="recommendations" hidden>
           <div class="page-heading">
-            <div><span class="section-label">AI matching</span><h1>Recommended jobs</h1><p id="recommendationSummary">Personalised openings based on your profile.</p></div>
+            <div><span class="section-label">Personalized matching</span><h1>Recommended jobs</h1><p id="recommendationSummary">Personalised openings based on your profile.</p></div>
           </div>
           <div class="recommendation-toolbar">
             <div class="filter-chips" id="recommendationFilters">

@@ -35,6 +35,7 @@ job-recommender/
 ├── frontend/
 │   ├── index.html
 │   ├── style.css
+│   ├── theme-init.js               Applies the saved or system theme before render
 │   └── app.js                      Calls the Flask REST API
 ├── .vscode/launch.json             Run and test from VS Code (F5)
 ├── requirements.txt
