@@ -7,7 +7,8 @@ from unittest.mock import patch
 
 import turso_serverless
 
-from app import _database_connection, app, init_db
+from app import app
+from database import get_db_connection, init_db
 from migrate_render_to_turso import migrate
 
 
@@ -28,7 +29,7 @@ class TursoMigrationTests(unittest.TestCase):
                 "turso_serverless.connect",
                 return_value=connection,
             ) as connect:
-                remote = _database_connection()
+                remote = get_db_connection()
                 self.assertIs(remote.row_factory, turso_serverless.Row)
                 self.assertEqual(
                     remote.execute("PRAGMA foreign_keys").fetchone()[0],
@@ -42,7 +43,7 @@ class TursoMigrationTests(unittest.TestCase):
 
             app.config["TURSO_AUTH_TOKEN"] = ""
             with self.assertRaisesRegex(RuntimeError, "TURSO_DATABASE_URL"):
-                _database_connection()
+                get_db_connection()
         finally:
             app.config.update(original_config)
 

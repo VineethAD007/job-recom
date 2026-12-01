@@ -179,9 +179,6 @@ h1, h2, h3 { font-family: var(--font-display); line-height: 1.12; }
 .auth-submit:disabled { opacity:.65; cursor:wait; }
 .auth-switch { margin:18px 0 0; text-align:center; color:var(--muted); font-size:13px; }
 .auth-switch button { border:0; background:transparent; color:#a78bfa; cursor:pointer; font-weight:700; }
-.verification-address { overflow-wrap:anywhere; color:#c4b5fd !important; font-weight:700; }
-.verification-countdown, .verification-expiry { min-height:20px; margin:10px 0 0; color:var(--muted); font-size:12px; text-align:center; }
-.resend-button:disabled { opacity:.6; cursor:wait; }
 
 .app-shell { min-height:100vh; display:grid; grid-template-columns:236px minmax(0,1fr); }
 .sidebar { position:fixed; z-index:20; inset:0 auto 0 0; width:236px; display:flex; flex-direction:column; border-right:1px solid var(--border); background:rgba(9,13,29,.97); padding:22px 16px 16px; backdrop-filter:blur(18px); }

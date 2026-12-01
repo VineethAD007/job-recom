@@ -11,7 +11,7 @@ from pathlib import Path
 from sklearn.feature_extraction.text import TfidfVectorizer
 from sklearn.metrics.pairwise import cosine_similarity
 
-DATA_FILE = Path(__file__).parent / "data" / "jobs.json"
+DATA_FILE = Path(__file__).resolve().parent.parent / "data" / "jobs.json"
 
 WEIGHTS = {
     "skills": 0.60,

@@ -3,7 +3,8 @@ import sqlite3
 from contextlib import closing
 from pathlib import Path
 
-from app import _database_connection, app, init_db
+from app import app
+from database import get_db_connection, init_db
 
 
 TABLES = (
@@ -59,7 +60,7 @@ def migrate(source_path):
         app.config["DATABASE_BACKEND"] = "turso"
         try:
             init_db()
-            with closing(_database_connection()) as target:
+            with closing(get_db_connection()) as target:
                 target_counts = {
                     table: target.execute(
                         f"SELECT COUNT(*) FROM {_quoted_identifier(table)}"
