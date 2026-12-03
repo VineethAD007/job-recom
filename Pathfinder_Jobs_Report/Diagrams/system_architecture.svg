@@ -1,0 +1,87 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1160 720" width="1160" height="720" font-family="Times New Roman, serif">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#1e293b"/>
+    </marker>
+  </defs>
+  <rect width="1160" height="720" fill="#ffffff"/>
+  <text x="580" y="34" text-anchor="middle" font-size="22" font-weight="bold" fill="#111">System Architecture Diagram — Pathfinder Jobs</text>
+
+  <!-- Layer 1: Presentation Tier -->
+  <rect x="40" y="65" width="1080" height="145" rx="8" fill="#f8fafc" stroke="#1d4ed8" stroke-width="2"/>
+  <text x="60" y="92" font-size="15" font-weight="bold" fill="#1d4ed8">PRESENTATION TIER (Single-Page Frontend Application — frontend/)</text>
+  <rect x="65" y="108" width="230" height="82" rx="5" fill="#fff" stroke="#3b82f6" stroke-width="1.5"/>
+  <text x="180" y="132" text-anchor="middle" font-size="14" font-weight="bold" fill="#111">index.html &amp; style.css</text>
+  <text x="180" y="153" text-anchor="middle" font-size="12" fill="#475569">Landing, Auth, Dashboard,</text>
+  <text x="180" y="170" text-anchor="middle" font-size="12" fill="#475569">Recommendations, Profile, Tracker</text>
+
+  <rect x="335" y="108" width="230" height="82" rx="5" fill="#fff" stroke="#3b82f6" stroke-width="1.5"/>
+  <text x="450" y="132" text-anchor="middle" font-size="14" font-weight="bold" fill="#111">app.js (Client Controller)</text>
+  <text x="450" y="153" text-anchor="middle" font-size="12" fill="#475569">Fetch API + CSRF Header</text>
+  <text x="450" y="170" text-anchor="middle" font-size="12" fill="#475569">State &amp; View Routing</text>
+
+  <rect x="605" y="108" width="230" height="82" rx="5" fill="#fff" stroke="#3b82f6" stroke-width="1.5"/>
+  <text x="720" y="132" text-anchor="middle" font-size="14" font-weight="bold" fill="#111">theme-init.js</text>
+  <text x="720" y="153" text-anchor="middle" font-size="12" fill="#475569">Pre-render Light/Dark</text>
+  <text x="720" y="170" text-anchor="middle" font-size="12" fill="#475569">Theme Persistence</text>
+
+  <rect x="875" y="108" width="220" height="82" rx="5" fill="#fff" stroke="#3b82f6" stroke-width="1.5"/>
+  <text x="985" y="132" text-anchor="middle" font-size="14" font-weight="bold" fill="#111">Career Roadmap UI</text>
+  <text x="985" y="153" text-anchor="middle" font-size="12" fill="#475569">Staged Skill Checklists</text>
+  <text x="985" y="170" text-anchor="middle" font-size="12" fill="#475569">&amp; Progress Sync</text>
+
+  <!-- Arrow Down -->
+  <line x1="580" y1="210" x2="580" y2="258" stroke="#1e293b" stroke-width="2" marker-end="url(#arr)"/>
+  <text x="595" y="240" font-size="12.5" font-weight="bold" fill="#334155">HTTPS / JSON REST API (Session Cookie + X-CSRF-Token)</text>
+
+  <!-- Layer 2: Application Tier -->
+  <rect x="40" y="262" width="1080" height="260" rx="8" fill="#f0fdf4" stroke="#166534" stroke-width="2"/>
+  <text x="60" y="288" font-size="15" font-weight="bold" fill="#166534">APPLICATION TIER (Flask 3.1.3 Backend — backend/)</text>
+
+  <!-- Security & Middleware -->
+  <rect x="65" y="305" width="250" height="195" rx="5" fill="#fff" stroke="#15803d" stroke-width="1.5"/>
+  <text x="190" y="330" text-anchor="middle" font-size="14" font-weight="bold" fill="#111">Security &amp; Validation</text>
+  <text x="190" y="352" text-anchor="middle" font-size="12" fill="#334155">utils/security.py</text>
+  <text x="190" y="372" text-anchor="middle" font-size="11.5" fill="#475569">• CSRF Token Verification</text>
+  <text x="190" y="390" text-anchor="middle" font-size="11.5" fill="#475569">• Sliding-Window Rate Limiter</text>
+  <text x="190" y="408" text-anchor="middle" font-size="11.5" fill="#475569">• @login_required Session Guard</text>
+  <text x="190" y="426" text-anchor="middle" font-size="11.5" fill="#475569">• CSP, CORS &amp; Security Headers</text>
+  <text x="190" y="452" text-anchor="middle" font-size="12" fill="#334155">utils/validators.py</text>
+  <text x="190" y="472" text-anchor="middle" font-size="11.5" fill="#475569">• Email, Date &amp; Integer Checks</text>
+
+  <!-- Flask Blueprints -->
+  <rect x="350" y="305" width="350" height="195" rx="5" fill="#fff" stroke="#15803d" stroke-width="1.5"/>
+  <text x="525" y="330" text-anchor="middle" font-size="14" font-weight="bold" fill="#111">Modular Flask Blueprints (routes/)</text>
+  <text x="525" y="356" text-anchor="middle" font-size="12" fill="#334155">• auth.py — /api/register, /login, /logout, /csrf</text>
+  <text x="525" y="382" text-anchor="middle" font-size="12" fill="#334155">• jobs.py — /api/jobs, /recommend, /health</text>
+  <text x="525" y="408" text-anchor="middle" font-size="12" fill="#334155">• profile.py — /api/profile, /saved-jobs</text>
+  <text x="525" y="434" text-anchor="middle" font-size="12" fill="#334155">• applications.py — /api/applications CRUD</text>
+  <text x="525" y="460" text-anchor="middle" font-size="12" fill="#334155">• roadmap.py — /api/roadmap &amp; /progress</text>
+
+  <!-- Domain Services -->
+  <rect x="735" y="305" width="360" height="195" rx="5" fill="#fff" stroke="#15803d" stroke-width="1.5"/>
+  <text x="915" y="330" text-anchor="middle" font-size="14" font-weight="bold" fill="#111">Domain &amp; ML Services (services/)</text>
+  <text x="915" y="356" text-anchor="middle" font-size="12.5" font-weight="bold" fill="#1e3a8a">recommender.py (scikit-learn)</text>
+  <text x="915" y="376" text-anchor="middle" font-size="11.5" fill="#475569">• TF-IDF Vectorizer &amp; Cosine Similarity</text>
+  <text x="915" y="394" text-anchor="middle" font-size="11.5" fill="#475569">• Weighted Scoring (60% Skills, 18% Exp,</text>
+  <text x="915" y="410" text-anchor="middle" font-size="11.5" fill="#475569">  10% Location, 8% Salary, 4% Preference)</text>
+  <text x="915" y="438" text-anchor="middle" font-size="12.5" font-weight="bold" fill="#1e3a8a">roadmap_service.py</text>
+  <text x="915" y="458" text-anchor="middle" font-size="11.5" fill="#475569">• Prerequisite Graph &amp; Stage Grouping</text>
+  <text x="915" y="476" text-anchor="middle" font-size="11.5" fill="#475569">• Study Hour Estimates &amp; Free Resources</text>
+
+  <!-- Arrow Down -->
+  <line x1="360" y1="522" x2="360" y2="570" stroke="#1e293b" stroke-width="2" marker-end="url(#arr)"/>
+  <line x1="860" y1="522" x2="860" y2="570" stroke="#1e293b" stroke-width="2" marker-end="url(#arr)"/>
+
+  <!-- Layer 3: Data Tier -->
+  <rect x="40" y="574" width="1080" height="115" rx="8" fill="#faf5ff" stroke="#6b21a8" stroke-width="2"/>
+  <text x="60" y="600" font-size="15" font-weight="bold" fill="#6b21a8">DATA TIER (Persistence &amp; Catalog)</text>
+
+  <rect x="65" y="614" width="540" height="60" rx="5" fill="#fff" stroke="#7e22ce" stroke-width="1.5"/>
+  <text x="335" y="638" text-anchor="middle" font-size="13.5" font-weight="bold" fill="#111">Relational Database (database.py)</text>
+  <text x="335" y="658" text-anchor="middle" font-size="12" fill="#475569">SQLite (backend/data/users.db) OR Serverless Turso (turso_serverless)</text>
+
+  <rect x="645" y="614" width="450" height="60" rx="5" fill="#fff" stroke="#7e22ce" stroke-width="1.5"/>
+  <text x="870" y="638" text-anchor="middle" font-size="13.5" font-weight="bold" fill="#111">Job Dataset (backend/data/jobs.json)</text>
+  <text x="870" y="658" text-anchor="middle" font-size="12" fill="#475569">16 Structured Job Listings Loaded at Startup</text>
+</svg>

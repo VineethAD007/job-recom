@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1160 600" width="1160" height="600" font-family="Times New Roman, serif">
+  <defs>
+    <marker id="darr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#1e293b"/>
+    </marker>
+  </defs>
+  <rect width="1160" height="600" fill="#ffffff"/>
+  <text x="580" y="34" text-anchor="middle" font-size="22" font-weight="bold" fill="#111">Deployment Architecture Diagram — Pathfinder Jobs</text>
+  <text x="580" y="56" text-anchor="middle" font-size="13" fill="#444">GitHub + Render Web Service + Turso Serverless Database</text>
+
+  <!-- Client -->
+  <rect x="45" y="180" width="210" height="170" rx="8" fill="#f8fafc" stroke="#1d4ed8" stroke-width="2"/>
+  <text x="150" y="212" text-anchor="middle" font-size="16" font-weight="bold" fill="#1d4ed8">End-User Browser</text>
+  <text x="150" y="242" text-anchor="middle" font-size="12.5" fill="#334155">• Desktop / Mobile</text>
+  <text x="150" y="264" text-anchor="middle" font-size="12.5" fill="#334155">• Loads SPA (index.html)</text>
+  <text x="150" y="286" text-anchor="middle" font-size="12.5" fill="#334155">• HttpOnly Session Cookie</text>
+  <text x="150" y="308" text-anchor="middle" font-size="12.5" fill="#334155">• X-CSRF-Token Header</text>
+
+  <!-- GitHub -->
+  <rect x="395" y="75" width="320" height="80" rx="8" fill="#f1f5f9" stroke="#334155" stroke-width="2"/>
+  <text x="555" y="106" text-anchor="middle" font-size="16" font-weight="bold" fill="#111">GitHub Repository</text>
+  <text x="555" y="130" text-anchor="middle" font-size="12" fill="#475569">Source Code, requirements.txt, jobs.json</text>
+
+  <!-- Render -->
+  <rect x="355" y="215" width="400" height="235" rx="8" fill="#f0fdf4" stroke="#166534" stroke-width="2"/>
+  <text x="555" y="244" text-anchor="middle" font-size="16" font-weight="bold" fill="#166534">Render Web Service (Cloud Host)</text>
+  <text x="555" y="268" text-anchor="middle" font-size="12.5" fill="#334155">Build: pip install -r requirements.txt</text>
+  <text x="555" y="288" text-anchor="middle" font-size="12.5" fill="#334155">Start: python backend/app.py (PORT env)</text>
+  <rect x="380" y="306" width="350" height="122" rx="5" fill="#fff" stroke="#15803d" stroke-width="1.3"/>
+  <text x="555" y="328" text-anchor="middle" font-size="13" font-weight="bold" fill="#111">Environment Variables (Secrets)</text>
+  <text x="555" y="350" text-anchor="middle" font-size="12" fill="#475569">• SECRET_KEY &amp; COOKIE_SECURE=true</text>
+  <text x="555" y="370" text-anchor="middle" font-size="12" fill="#475569">• DATABASE_BACKEND=turso</text>
+  <text x="555" y="390" text-anchor="middle" font-size="12" fill="#475569">• TURSO_DATABASE_URL</text>
+  <text x="555" y="410" text-anchor="middle" font-size="12" fill="#475569">• TURSO_AUTH_TOKEN</text>
+
+  <!-- Turso -->
+  <rect x="865" y="215" width="250" height="150" rx="8" fill="#faf5ff" stroke="#6b21a8" stroke-width="2"/>
+  <text x="990" y="248" text-anchor="middle" font-size="16" font-weight="bold" fill="#6b21a8">Turso Cloud Database</text>
+  <text x="990" y="276" text-anchor="middle" font-size="12.5" fill="#334155">Serverless libSQL / SQLite</text>
+  <text x="990" y="298" text-anchor="middle" font-size="12.5" fill="#334155">Driver: turso_serverless</text>
+  <text x="990" y="320" text-anchor="middle" font-size="12" fill="#475569">Persistent storage across</text>
+  <text x="990" y="338" text-anchor="middle" font-size="12" fill="#475569">Render restarts/redeploys</text>
+
+  <!-- Migration Utility -->
+  <rect x="865" y="410" width="250" height="90" rx="8" fill="#fffbeb" stroke="#92400e" stroke-width="1.8"/>
+  <text x="990" y="438" text-anchor="middle" font-size="13.5" font-weight="bold" fill="#92400e">Data Migration Utility</text>
+  <text x="990" y="460" text-anchor="middle" font-size="11.5" fill="#475569">backend/migrate_render_to_turso.py</text>
+  <text x="990" y="478" text-anchor="middle" font-size="11.5" fill="#475569">Copies SQLite users.db → Turso</text>
+
+  <!-- Connectors -->
+  <line x1="255" y1="265" x2="351" y2="265" stroke="#1e293b" stroke-width="2" marker-end="url(#darr)"/>
+  <line x1="355" y1="285" x2="259" y2="285" stroke="#1e293b" stroke-width="2" marker-end="url(#darr)"/>
+  <text x="305" y="252" text-anchor="middle" font-size="12" font-weight="bold" fill="#1e293b">HTTPS</text>
+
+  <line x1="555" y1="155" x2="555" y2="211" stroke="#1e293b" stroke-width="2" marker-end="url(#darr)"/>
+  <text x="615" y="188" font-size="12" font-weight="bold" fill="#1e293b">Auto-Deploy</text>
+
+  <line x1="755" y1="290" x2="861" y2="290" stroke="#1e293b" stroke-width="2" marker-end="url(#darr)"/>
+  <text x="810" y="278" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#1e293b">HTTPS/SQL</text>
+
+  <line x1="990" y1="410" x2="990" y2="369" stroke="#92400e" stroke-width="1.8" stroke-dasharray="5,3" marker-end="url(#darr)"/>
+</svg>
